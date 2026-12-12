@@ -1,0 +1,72 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+enum ApplicationStatus {
+  SAVED
+  APPLIED
+  INTERVIEW
+  OFFER
+  REJECTED
+}
+
+enum EmploymentType {
+  FULL_TIME
+  PART_TIME
+  CONTRACT
+  INTERNSHIP
+  FREELANCE
+}
+
+model User {
+  id           String           @id @default(cuid())
+  name         String
+  email        String           @unique
+  passwordHash String
+  applications JobApplication[]
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+}
+
+model JobApplication {
+  id             String            @id @default(cuid())
+  company        String
+  position       String
+  location       String?
+  jobUrl         String?           @db.Text
+  description    String?           @db.Text
+  notes          String?           @db.Text
+  salaryMin      Float?
+  salaryMax      Float?
+  salaryCurrency String            @default("EUR")
+  employmentType EmploymentType?
+  status         ApplicationStatus @default(SAVED)
+  appliedAt      DateTime?
+  userId         String
+  user           User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  interviews     Interview[]
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+
+  @@index([userId])
+  @@index([status])
+}
+
+model Interview {
+  id            String         @id @default(cuid())
+  applicationId String
+  application   JobApplication @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  scheduledAt   DateTime
+  interviewType String?
+  meetingUrl    String?        @db.Text
+  notes         String?        @db.Text
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+
+  @@index([applicationId])
+}

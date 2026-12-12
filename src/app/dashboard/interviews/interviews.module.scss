@@ -1,0 +1,550 @@
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 36px;
+  color: #f8fafc;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.eyebrow {
+  color: #818cf8;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin-bottom: 8px;
+}
+
+.header h1 {
+  font-size: 30px;
+  margin: 0;
+}
+
+.subtitle {
+  color: #94a3b8;
+  margin-top: 8px;
+}
+
+.addButton,
+.meetingButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  background: #6366f1;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  padding: 12px 16px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.addButton:hover,
+.meetingButton:hover {
+  background: #4f46e5;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.statCard,
+.interviewCard {
+  background: #111827;
+  border: 1px solid #263247;
+  border-radius: 14px;
+  padding: 22px;
+}
+
+.statCard span {
+  display: block;
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+.statCard strong {
+  display: block;
+  margin-top: 10px;
+  font-size: 28px;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.section h2 {
+  font-size: 20px;
+}
+
+.interviewGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.interviewCard {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.cardTop,
+.companyInfo,
+.cardDetails,
+.cardActions {
+  display: flex;
+  align-items: center;
+}
+
+.cardTop {
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.companyInfo {
+  gap: 12px;
+}
+
+.companyIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: #252b55;
+  color: #a5b4fc;
+}
+
+.companyInfo h3 {
+  font-size: 16px;
+  margin: 0;
+}
+
+.companyInfo p {
+  color: #94a3b8;
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+.typeBadge {
+  background: #252b55;
+  color: #a5b4fc;
+  border-radius: 20px;
+  padding: 6px 10px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.cardDetails {
+  flex-wrap: wrap;
+  gap: 20px;
+  color: #cbd5e1;
+  font-size: 14px;
+}
+
+.cardDetails div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cardDetails svg {
+  color: #818cf8;
+}
+
+.notes {
+  color: #94a3b8;
+  font-size: 14px;
+  line-height: 1.6;
+  padding-top: 14px;
+  border-top: 1px solid #263247;
+}
+
+.cardActions {
+  gap: 10px;
+  margin-top: auto;
+}
+
+.meetingButton {
+  font-size: 13px;
+  padding: 9px 12px;
+  margin-right: auto;
+}
+
+.iconButton,
+.deleteButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  background: transparent;
+  color: #cbd5e1;
+  cursor: pointer;
+}
+
+.iconButton:hover {
+  background: #252b55;
+  color: #a5b4fc;
+}
+
+.deleteButton:hover {
+  background: #3f1d2b;
+  color: #f87171;
+}
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+  padding: 70px 20px;
+  background: #111827;
+  border: 1px dashed #334155;
+  border-radius: 16px;
+  color: #94a3b8;
+}
+
+.emptyState svg {
+  color: #818cf8;
+}
+
+.emptyState h2 {
+  color: #f8fafc;
+}
+
+.message {
+  color: #94a3b8;
+}
+
+.error {
+  padding: 14px 16px;
+  border: 1px solid #7f1d1d;
+  border-radius: 9px;
+  background: #3f1d2b;
+  color: #fca5a5;
+}
+
+@media (max-width: 900px) {
+  .interviewGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .page {
+    padding: 20px;
+  }
+
+  .header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+.calendarSection {
+  margin-top: 30px;
+  padding: 26px;
+  border: 1px solid #273449;
+  border-radius: 16px;
+  background: #111827;
+}
+
+.calendarHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 24px;
+
+  h2 {
+    margin: 0 0 6px;
+    color: #f8fafc;
+    font-size: 19px;
+  }
+
+  p {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 13px;
+  }
+}
+
+.monthControls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  strong {
+    min-width: 145px;
+    color: #e2e8f0;
+    text-align: center;
+    font-size: 14px;
+  }
+
+  button {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    background: #1e293b;
+    color: #cbd5e1;
+    cursor: pointer;
+
+    &:hover {
+      border-color: #818cf8;
+      color: #a5b4fc;
+    }
+  }
+}
+
+.calendarGrid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.weekday {
+  padding: 10px 0;
+  color: #94a3b8;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.emptyCalendarDay {
+  min-height: 76px;
+}
+
+.calendarDay {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  min-height: 76px;
+  padding: 12px 4px;
+  border: 1px solid #273449;
+  border-radius: 10px;
+  background: #0f172a;
+  color: #e2e8f0;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+
+  &:hover {
+    border-color: #818cf8;
+    background: #1e293b;
+  }
+}
+
+.dayNumber {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.today {
+  border-color: #6366f1;
+
+  .dayNumber {
+    color: #a5b4fc;
+  }
+}
+
+.selectedDay {
+  border-color: #818cf8;
+  background: rgba(99, 102, 241, 0.18);
+
+  .dayNumber {
+    color: #c7d2fe;
+  }
+}
+
+.dayIndicator {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.dayDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #818cf8;
+}
+
+.dayCount {
+  color: #a5b4fc;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.calendarLegend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.legendDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #818cf8;
+}
+
+.selectedDaySection {
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 1px solid #273449;
+
+  h3 {
+    margin: 0 0 16px;
+    color: #f8fafc;
+    font-size: 16px;
+  }
+}
+
+.noDayInterviews {
+  margin: 0;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.selectedDayList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.calendarInterview {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 14px;
+  border: 1px solid #273449;
+  border-radius: 10px;
+  background: #0f172a;
+}
+
+.calendarInterviewTime {
+  min-width: 55px;
+  color: #a5b4fc;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.calendarInterviewInfo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+
+  strong {
+    color: #f8fafc;
+    font-size: 14px;
+  }
+
+  span {
+    color: #94a3b8;
+    font-size: 12px;
+  }
+
+  .calendarInterviewType {
+    color: #a5b4fc;
+  }
+}
+
+.calendarEditButton {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border: 1px solid #334155;
+  border-radius: 7px;
+  background: transparent;
+  color: #c7d2fe;
+  font-size: 12px;
+  cursor: pointer;
+
+  &:hover {
+    border-color: #818cf8;
+    background: rgba(99, 102, 241, 0.1);
+  }
+}
+
+@media (max-width: 650px) {
+  .calendarSection {
+    padding: 16px 12px;
+  }
+
+  .calendarHeader {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .monthControls {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .calendarGrid {
+    gap: 4px;
+  }
+
+  .calendarDay {
+    min-height: 58px;
+    padding: 8px 2px;
+    border-radius: 7px;
+  }
+
+  .emptyCalendarDay {
+    min-height: 58px;
+  }
+
+  .weekday {
+    font-size: 10px;
+  }
+
+  .calendarInterview {
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .calendarEditButton {
+    padding: 7px;
+    font-size: 0;
+  }
+
+  .calendarEditButton svg {
+    width: 16px;
+    height: 16px;
+  }
+}
