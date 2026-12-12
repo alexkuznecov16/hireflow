@@ -35,7 +35,7 @@ export default function RegisterPage() {
 
     try {
       const data = await apiRequest<AuthResponse>(
-        "/auth/register",
+        "/api/auth/register",
         {
           method: "POST",
           body: JSON.stringify({
