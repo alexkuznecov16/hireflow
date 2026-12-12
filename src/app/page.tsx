@@ -51,14 +51,14 @@ export default function Home() {
         </p>
 
         <div className={styles.actions}>
-          <button className={styles.primaryButton}>
+          <a href='/register' className={styles.primaryButton}>
             Get started
             <ArrowRight size={17} />
-          </button>
+          </a>
 
-          <button className={styles.secondaryButton}>
+          {/* <button className={styles.secondaryButton}>
             Explore features
-          </button>
+          </button> */}
         </div>
 
         <div className={styles.preview}>
