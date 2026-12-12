@@ -1,3 +1,4 @@
+
 import { prisma } from "./lib/prisma.js";
 import authRoutes from "./routes/auth.routes.js";
 import userRoutes from "./routes/user.routes.js";
@@ -28,11 +29,8 @@ app.use(
 
 app.use(express.json());
 app.use(morgan("dev"));
-app.use("/api/auth", authRoutes);
-app.use("/api/users", userRoutes);
-app.use("/api/applications", applicationRoutes);
-app.use("/api", interviewRoutes);
 
+// PUBLIC HEALTH ROUTES — before authentication
 app.get("/health", (_req, res) => {
   res.status(200).json({
     success: true,
@@ -58,6 +56,12 @@ app.get("/api/health/db", async (_req, res) => {
   }
 });
 
+// API ROUTES
+app.use("/api/auth", authRoutes);
+app.use("/api/users", userRoutes);
+app.use("/api/applications", applicationRoutes);
+app.use("/api", interviewRoutes);
+
 app.listen(PORT, () => {
-  console.log(`HireFlow API running on http://localhost:${PORT}`);
+  console.log(`HireFlow API running on port ${PORT}`);
 });
