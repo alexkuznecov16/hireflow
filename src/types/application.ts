@@ -1,3 +1,10 @@
+export type EmploymentType =
+  | "FULL_TIME"
+  | "PART_TIME"
+  | "CONTRACT"
+  | "INTERNSHIP"
+  | "FREELANCE";
+
 export type ApplicationStatus =
   | "SAVED"
   | "APPLIED"
