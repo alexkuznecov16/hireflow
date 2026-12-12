@@ -1,69 +1,111 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import Link from 'next/link';
+import styles from "./page.module.scss";
+import {
+  BriefcaseBusiness,
+  ChartNoAxesCombined,
+  Sparkles,
+  ArrowRight,
+  CheckCircle2,
+} from "lucide-react";
+
+const features = [
+  "Track all your job applications",
+  "Manage interviews in one place",
+  "Understand your application progress",
+  "Get AI-powered career insights",
+];
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.tsx</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className={styles.page}>
+      <nav className={styles.navbar}>
+        <Link href="/" className={styles.logo}>
+          <span className={styles.logoIcon}>
+            <BriefcaseBusiness size={21} />
+          </span>
+          HireFlow
+        </Link>
+
+        <span className={styles.navLabel}>JOB SEARCH WORKSPACE</span>
+
+        <button className={styles.loginButton}>
+          Sign in
+        </button>
+      </nav>
+
+      <section className={styles.hero}>
+        <div className={styles.badge}>
+          <Sparkles size={14} />
+          YOUR SMARTER JOB SEARCH STARTS HERE
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <h1>
+          Your next career move,
+          <br />
+          <span>under control.</span>
+        </h1>
+
+        <p className={styles.description}>
+          Organise applications, track interviews, and understand
+          your job search progress — all in one workspace.
+        </p>
+
+        <div className={styles.actions}>
+          <button className={styles.primaryButton}>
+            Get started
+            <ArrowRight size={17} />
+          </button>
+
+          <button className={styles.secondaryButton}>
+            Explore features
+          </button>
         </div>
-      </main>
-    </div>
+
+        <div className={styles.preview}>
+          <div className={styles.previewHeader}>
+            <div>
+              <span className={styles.previewLabel}>YOUR WORKSPACE</span>
+              <h2>Job search overview</h2>
+            </div>
+
+            <ChartNoAxesCombined size={22} />
+          </div>
+
+          <div className={styles.stats}>
+            <div>
+              <span>Total applications</span>
+              <strong>24</strong>
+            </div>
+
+            <div>
+              <span>Interviews</span>
+              <strong>08</strong>
+            </div>
+
+            <div>
+              <span>Offers</span>
+              <strong>02</strong>
+            </div>
+          </div>
+
+          <div className={styles.previewFooter}>
+            <span>Application tracking made simple</span>
+            <span className={styles.liveIndicator}>
+              <span />
+              Preview
+            </span>
+          </div>
+        </div>
+
+        <div className={styles.features}>
+          {features.map((feature) => (
+            <div key={feature} className={styles.feature}>
+              <CheckCircle2 size={17} />
+              {feature}
+            </div>
+          ))}
+        </div>
+      </section>
+    </main>
   );
 }
