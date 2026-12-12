@@ -27,11 +27,18 @@ app.use(
 );
 
 app.use(express.json());
+app.use(morgan("dev"));
 app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/applications", applicationRoutes);
 app.use("/api", interviewRoutes);
-app.use(morgan("dev"));
+
+app.get("/health", (_req, res) => {
+  res.status(200).json({
+    success: true,
+    message: "HireFlow API is running",
+  });
+});
 
 app.get("/api/health/db", async (_req, res) => {
   try {
