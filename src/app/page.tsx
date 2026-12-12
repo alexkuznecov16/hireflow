@@ -28,9 +28,9 @@ export default function Home() {
 
         <span className={styles.navLabel}>JOB SEARCH WORKSPACE</span>
 
-        <button className={styles.loginButton}>
+        <a href='/login' className={styles.loginButton}>
           Sign in
-        </button>
+        </a>
       </nav>
 
       <section className={styles.hero}>
