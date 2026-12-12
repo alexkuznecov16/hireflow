@@ -25,7 +25,7 @@ export default function LoginPage() {
 
     try {
       const data = await apiRequest<AuthResponse>(
-        "/auth/login",
+        "/api/auth/login",
         {
           method: "POST",
           body: JSON.stringify({ email, password }),
